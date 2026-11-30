@@ -6,6 +6,12 @@ This project uses a fine-tuned DistilBERT Transformer model to classify movie re
 
 The application allows users to enter multiple movie reviews and analyze their sentiment with confidence scores.
 
+## Live Demo
+
+Try the deployed application here:
+
+https://ai-movie-review-sentiment-analysis-nhvcmqd9b6nqhddgkhc3ph.streamlit.app/
+
 ## Technologies Used
 - Python
 - PyTorch
