@@ -1,15 +1,16 @@
 
+
 import streamlit as st
 import torch
 import pandas as pd
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-model_path = "/content/drive/MyDrive/DistilBERT_Project/distilbert_sentiment_model"
+MODEL_ID = "anvitha-shetty/movie-review-distilbert-sentiment"
 
 @st.cache_resource
 def load_model():
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
-    model = AutoModelForSequenceClassification.from_pretrained(model_path)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID)
     model.eval()
     return tokenizer, model
 
@@ -25,12 +26,10 @@ reviews_text = st.text_area(
 )
 
 if st.button("Analyze Reviews"):
-
     reviews = [r.strip() for r in reviews_text.splitlines() if r.strip()]
 
     if not reviews:
         st.warning("Please enter at least one review.")
-
     else:
         inputs = tokenizer(
             reviews,
@@ -57,9 +56,7 @@ if st.button("Analyze Reviews"):
                 "Confidence": f"{confidence:.2f}%"
             })
 
-        results_df = pd.DataFrame(results)
-
         st.subheader("Analysis Results")
-        st.dataframe(results_df, use_container_width=True)
-
+        st.dataframe(pd.DataFrame(results), use_container_width=True)
         st.write(f"Total reviews analyzed: {len(reviews)}")
+
