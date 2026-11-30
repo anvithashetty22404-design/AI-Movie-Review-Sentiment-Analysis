@@ -12,6 +12,12 @@ Try the deployed application here:
 
 https://ai-movie-review-sentiment-analysis-nhvcmqd9b6nqhddgkhc3ph.streamlit.app/
 
+## Trained Model
+
+The fine-tuned DistilBERT model is hosted on Hugging Face.
+
+[View Trained Model on Hugging Face](https://huggingface.co/anvitha-shetty/movie-review-distilbert-sentiment)
+
 ## Technologies Used
 - Python
 - PyTorch
